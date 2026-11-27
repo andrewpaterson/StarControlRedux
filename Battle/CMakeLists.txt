@@ -16,7 +16,7 @@
 # Add -DBASELIB_ASAN=ON for AddressSanitizer and LeakSanitizer.
 #
 # Source lists are read from the .vcxproj files so Visual Studio stays the source of truth.  Of Battle.vcxproj's
-# sources Battle.cpp (WinMain) is Windows only; BattleLinux.cpp is the X11 main and BattleRef.cpp the
+# sources Battle_Windows.cpp (WinMain) is Windows only; Battle_Linux.cpp is the X11 main and BattleRef.cpp the
 # reference screen's.
 
 cmake_minimum_required(VERSION 3.16)
@@ -107,7 +107,7 @@ vcxproj_sources(X11LIB_SOURCES "${X11LIB_DIR}/X11Lib.vcxproj")
 vcxproj_sources(SCENEVIEWLIB_SOURCES "${SCENEVIEWLIB_DIR}/SceneViewLib.vcxproj")
 vcxproj_sources(WINREFLIB_SOURCES "${WINREFLIB_DIR}/WinRefLib.vcxproj")
 vcxproj_sources(BATTLELIB_SOURCES "${BATTLELIB_DIR}/BattleLib.vcxproj")
-vcxproj_sources(BATTLE_SOURCES "${BATTLE_DIR}/Battle.vcxproj" EXCLUDE "Battle.cpp")
+vcxproj_sources(BATTLE_SOURCES "${BATTLE_DIR}/Battle.vcxproj" EXCLUDE "Battle_Windows.cpp" "Battle_Linux.cpp")
 
 
 # Matches the Visual Studio configurations, except BREAK_ON_ERROR and
@@ -197,7 +197,7 @@ add_library(BattleApp STATIC ${BATTLE_SOURCES})
 target_include_directories(BattleApp PUBLIC "${BATTLE_DIR}")
 target_link_libraries(BattleApp PUBLIC BattleLib SceneViewLib WindowLib InputLib VulkanLib RasterRenderLib RenderLib RasterLib SupportLib StandardLib BaseLib)
 
-add_executable(Battle "${BATTLE_DIR}/BattleLinux.cpp")
+add_executable(Battle "${BATTLE_DIR}/Battle_Linux.cpp")
 target_link_libraries(Battle PRIVATE BattleApp X11Lib)
 
 add_executable(BattleRef "${BATTLE_DIR}/BattleRef.cpp")

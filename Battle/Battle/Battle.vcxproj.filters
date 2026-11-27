@@ -6,7 +6,10 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Battle.cpp">
+    <ClCompile Include="Battle_Windows.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="Battle_Linux.cpp">
       <Filter>Source</Filter>
     </ClCompile>
     <ClCompile Include="BattleApp.cpp">

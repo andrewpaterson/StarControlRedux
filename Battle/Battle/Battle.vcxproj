@@ -115,7 +115,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Battle.cpp" />
+    <ClCompile Include="Battle_Windows.cpp" />
+    <ClCompile Include="Battle_Linux.cpp" />
     <ClCompile Include="BattleApp.cpp" />
     <ClCompile Include="BattleTick.cpp" />
   </ItemGroup>

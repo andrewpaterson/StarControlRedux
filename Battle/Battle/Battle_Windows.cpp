@@ -18,48 +18,54 @@ You should have received a copy of the GNU Lesser General Public License
 along with Codaphela Battle.  If not, see <http://www.gnu.org/licenses/>.
 
 ** ------------------------------------------------------------------------ **/
+#ifdef _WIN32
+#include <windows.h>
+#include "BaseLib/LeakDetector.h"
 #include "BaseLib/GlobalMemory.h"
 #include "StandardLib/Objects.h"
-#include "X11Lib/X11WindowFactory.h"
-#include "X11Lib/X11Input.h"
+#include "WinGdiLib/WinGDIWindowFactory.h"
+#include "WinInputLib/WinInput.h"
 #include "BattleApp.h"
 
 
 //////////////////////////////////////////////////////////////////////////
 //
-// Battle on Linux.  Run from the Battle directory: the resources and
+// Battle on Windows.  Run from the Battle directory: the resources and
 // WinInputLib's XML are found relative to it.
 //
 //////////////////////////////////////////////////////////////////////////
-int main(void)
+int PASCAL WinMain(HINSTANCE hInstance,	HINSTANCE hPrevInstance, LPTSTR lpCmdLine, int nCmdShow)
 {
 	bool	bResult;
 
+	BreakOnAllocation(0);
 	InitBattleGlobals();
 
 	{
-		Ptr<CX11WindowFactory>	pNativeFactory;
-		CX11Input				cX11Input;
+		Ptr<CWinGDIWindowFactory>	pNativeFactory;
+		CWinInput					cWinInput;
 
 		//Rooted while Battle runs.  Its windows hold it too, so it's freed after the last of them.
-		pNativeFactory = OMalloc<CX11WindowFactory>(&gcMemoryAllocator, (const char*)NULL);
+		pNativeFactory = OMalloc<CWinGDIWindowFactory>(&gcMemoryAllocator, hInstance, hPrevInstance, nCmdShow, "Battle");
 		ORoot()->Add(pNativeFactory);
-		bResult = pNativeFactory->IsOpen();
-		if (bResult)
-		{
-			cX11Input.Init();
-			pNativeFactory->SetInput(&cX11Input);
 
-			bResult = RunBattleApp(&pNativeFactory, &cX11Input, "../../../CommonLibraries/Libraries/WinInputLib/xml");
+		//The app's input reads the devices from the XML, then adds these.
+		cWinInput.Init(NULL, false);
+		pNativeFactory->SetRawInput(WinRawInputCallback, cWinInput.GetRaw());
 
-			pNativeFactory->SetInput(NULL);
-			cX11Input.Kill();
-		}
+		bResult = RunBattleApp(&pNativeFactory, &cWinInput, "../../../CommonLibraries/Libraries/WinInputLib/xml");
+
+		pNativeFactory->SetRawInput(NULL, NULL);
+		cWinInput.Kill();
 		ORoot()->Remove(pNativeFactory);
 		pNativeFactory = NULL;
 	}
 
 	KillBattleGlobals();
+	LeakDetection();
 	return bResult ? 0 : 1;
 }
+
+
+#endif // _WIN32
 
