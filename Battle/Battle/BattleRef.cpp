@@ -41,7 +41,7 @@ along with Codaphela Battle.  If not, see <http://www.gnu.org/licenses/>.
 // so BATTLE_DEMO has the computer fly both ships.
 //
 //////////////////////////////////////////////////////////////////////////
-int main(void)
+int __cdecl main(void)
 {
 	bool	bResult;
 

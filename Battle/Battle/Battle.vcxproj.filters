@@ -12,6 +12,9 @@
     <ClCompile Include="Battle_Linux.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="BattleRef.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
     <ClCompile Include="BattleApp.cpp">
       <Filter>Source</Filter>
     </ClCompile>
