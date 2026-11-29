@@ -5,9 +5,9 @@
 # Builds 32-bit (-m32, needs g++-multilib) by default.  Add -DBASELIB_64=ON
 # for a 64-bit build, in its own build directory:
 #
-#   cmake -S StarControlRedux/Tests/TestBattleLib -B build/TestBattleLib64 -G Ninja -DBASELIB_64=ON
+#   cmake -S StarControlRedux/Tests/TestBattleLib -B build/TestBattleLib64 -DBASELIB_64=ON
 #
-#   cmake -S StarControlRedux/Tests/TestBattleLib -B build/TestBattleLib -G Ninja -DCMAKE_BUILD_TYPE=Debug
+#   cmake -S StarControlRedux/Tests/TestBattleLib -B build/TestBattleLib -DCMAKE_BUILD_TYPE=Debug
 #   cmake --build build/TestBattleLib
 #   ctest --test-dir build/TestBattleLib -V
 #

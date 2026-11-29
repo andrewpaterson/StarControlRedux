@@ -9,7 +9,7 @@
 #
 # From the folder the StarControlRedux repository and CommonLibraries are in:
 #
-#   cmake -S StarControlRedux/Battle -B build/Battle -G Ninja -DCMAKE_BUILD_TYPE=Release
+#   cmake -S StarControlRedux/Battle -B build/Battle -DCMAKE_BUILD_TYPE=Release
 #   cmake --build build/Battle
 #   cd StarControlRedux/Battle/Battle && ../../../build/Battle/Battle
 #
