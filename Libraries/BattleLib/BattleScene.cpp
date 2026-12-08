@@ -60,8 +60,7 @@ void CBattleInstances::Init(Ptr<CScene> pScene, Ptr<CMeshEditor> pEditor)
 
 	mpScene = pScene;
 	mpEditor = pEditor;
-	mapInstances.Init();
-	muiShown = 0;
+	mapShown.Init();
 	muiPlaced = 0;
 
 	PostInit();
@@ -76,8 +75,7 @@ void CBattleInstances::Class(void)
 {
 	M_Pointer(mpScene);
 	M_Pointer(mpEditor);
-	M_Embedded(mapInstances);
-	U_Size(muiShown);
+	M_Embedded(mapShown);
 	U_Size(muiPlaced);
 }
 
@@ -108,30 +106,17 @@ void CBattleInstances::Begin(void)
 //////////////////////////////////////////////////////////////////////////
 void CBattleInstances::Place(SFloat4x4* psWorld)
 {
-	Ptr<CInstance>		pInstance;
 	Ptr<CConnection>	pConnection;
 
-	if (muiPlaced < mapInstances.NumElements())
+	if (muiPlaced < mapShown.NumElements())
 	{
-		pInstance = mapInstances.Get(muiPlaced);
-		pConnection = pInstance->mapConnections.Get(0);
+		pConnection = mapShown.Get(muiPlaced)->mapConnections.Get(0);
+		pConnection->msLocalMatrix = *psWorld;
+		pConnection->msWorldMatrix = *psWorld;
 	}
 	else
 	{
-		pConnection = OMalloc<CConnection>();
-		pInstance = OMalloc<CInstance>();
-		pInstance->mszName.Set(mpEditor->mszName.Text());
-		pInstance->mapConnections.Add(pConnection);
-		pInstance->AddMesh(mpEditor)->mapConnections.Add(pConnection);
-		mapInstances.Add(pInstance);
-	}
-	pConnection->msLocalMatrix = *psWorld;
-	pConnection->msWorldMatrix = *psWorld;
-
-	if (muiPlaced >= muiShown)
-	{
-		mpScene->mapInstances.Add(pInstance);
-		muiShown++;
+		mapShown.Add(mpScene->AddInstance(mpEditor, psWorld));
 	}
 	muiPlaced++;
 }
@@ -139,21 +124,23 @@ void CBattleInstances::Place(SFloat4x4* psWorld)
 
 //////////////////////////////////////////////////////////////////////////
 //
-// Those not placed since Begin leave the scene.
+// Those not placed since Begin leave the scene, kept by it as spares.
 //
 //////////////////////////////////////////////////////////////////////////
 void CBattleInstances::End(void)
 {
-	while (muiShown > muiPlaced)
+	size	uiLast;
+
+	while (mapShown.NumElements() > muiPlaced)
 	{
-		muiShown--;
-		mpScene->mapInstances.Remove(mapInstances.Get(muiShown));
+		uiLast = mapShown.NumElements() - 1;
+		mpScene->RemoveInstance(mapShown.Get(uiLast));
+		mapShown.RemoveAt(uiLast);
 	}
 }
 
 
-size CBattleInstances::NumShown(void) const { return muiShown; }
-size CBattleInstances::NumInstances(void) { return mapInstances.NumElements(); }
+size CBattleInstances::NumShown(void) { return mapShown.NumElements(); }
 
 
 //////////////////////////////////////////////////////////////////////////

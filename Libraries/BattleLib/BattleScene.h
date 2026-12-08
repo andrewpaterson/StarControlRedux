@@ -30,9 +30,9 @@ along with Codaphela BattleLib.  If not, see <http://www.gnu.org/licenses/>.
 #define BATTLE_SCENE_STAR_TILES	3		//Tiles of stars each way.
 
 
-//Instances of one mesh that come and go: a battle's bolts, say.  Between Begin and End each Place takes the next
-//instance, making one if there isn't one, and puts it in the scene where it's told; End takes out of the scene those
-//that weren't placed this time.  They're kept for the next.
+//Instances of one mesh that come and go: a battle's bolts, say.  Between Begin and End each Place moves the next of
+//those shown to where it's told, or adds one to the scene (CScene::AddInstance) if all are placed; End removes those
+//that weren't placed this time (CScene::RemoveInstance), which the scene keeps hidden as spares for the next.
 class CBattleInstances : public CObject
 {
 CONSTRUCTABLE(CBattleInstances);
@@ -40,8 +40,7 @@ DESTRUCTABLE(CBattleInstances);
 protected:
 	Ptr<CScene>			mpScene;
 	Ptr<CMeshEditor>	mpEditor;
-	CArray<CInstance>	mapInstances;
-	size				muiShown;  //How many of them, the first ones, are in the scene.
+	CArray<CInstance>	mapShown;
 	size				muiPlaced;  //How many have been placed since Begin.
 
 public:
@@ -53,8 +52,7 @@ public:
 	void	Place(SFloat4x4* psWorld);
 	void	End(void);
 
-	size	NumShown(void) const;
-	size	NumInstances(void);
+	size	NumShown(void);
 };
 
 

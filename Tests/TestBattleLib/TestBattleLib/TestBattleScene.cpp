@@ -228,6 +228,29 @@ void TestBattleSceneMeshes(void)
 
 //////////////////////////////////////////////////////////////////////////
 //
+// How many of the scene's instances are shown: those that have gone are
+// kept, hidden, for the next.
+//
+//////////////////////////////////////////////////////////////////////////
+static size TestBattleSceneShown(Ptr<CScene> pScene)
+{
+	size	i;
+	size	uiShown;
+
+	uiShown = 0;
+	for (i = 0; i < pScene->mapInstances.NumElements(); i++)
+	{
+		if (pScene->mapInstances.Get(i)->IsShown())
+		{
+			uiShown++;
+		}
+	}
+	return uiShown;
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
 // The scene shows what the battle has: the ships, a flame while one
 // thrusts, the bolts in flight and no more, a beam as long as it reaches,
 // and an explosion in place of a ship that's gone.
@@ -265,6 +288,7 @@ void TestBattleSceneFollowsBattle(void)
 		uiStill = 1 + BATTLE_SCENE_STAR_TILES * BATTLE_SCENE_STAR_TILES;
 		AssertSize(2, pScene->NumShipsShown());
 		AssertSize(0, pScene->NumFlamesShown());
+		AssertSize(uiStill + 2, TestBattleSceneShown(pDrawn));
 		AssertSize(uiStill + 2, pDrawn->mapInstances.NumElements());
 		AssertSize(2, pDrawn->mapLights.NumElements());
 		sMiddle = pScene->GetMiddle();
@@ -293,7 +317,7 @@ void TestBattleSceneFollowsBattle(void)
 		AssertSize(1, pScene->NumFlamesShown());
 		AssertSize(uiBolts, pScene->NumShown(BW_Bolt));
 		AssertSize(0, pScene->NumShown(BW_Seeker));
-		AssertSize(uiStill + 2 + 1 + uiBolts, pDrawn->mapInstances.NumElements());
+		AssertSize(uiStill + 2 + 1 + uiBolts, TestBattleSceneShown(pDrawn));
 
 		//Let go: the flame goes at once, and the bolts when they've flown out.
 		psHeld->bThrust = false;
@@ -306,7 +330,8 @@ void TestBattleSceneFollowsBattle(void)
 		pGame->Advance(0.25f);
 		AssertSize(0, pcBattle->NumShots());
 		AssertSize(0, pScene->NumShown(BW_Bolt));
-		AssertSize(uiStill + 2, pDrawn->mapInstances.NumElements());
+		AssertSize(uiStill + 2, TestBattleSceneShown(pDrawn));
+		AssertTrue(pDrawn->mapInstances.NumElements() >= uiStill + 2 + 1 + uiBolts);  //The flame and the bolts are kept, hidden, for the next.
 
 		//A seeker.
 		psHeld->bSecondary = true;
@@ -346,7 +371,7 @@ void TestBattleSceneFollowsBattle(void)
 		AssertSize(2, pScene->NumShipsShown());
 		AssertSize(0, pScene->NumShown(BW_Seeker));
 		AssertSize(0, pScene->NumShown(BE_Burst));
-		AssertSize(uiStill + 2, pDrawn->mapInstances.NumElements());
+		AssertSize(uiStill + 2, TestBattleSceneShown(pDrawn));
 		AssertTrue(psFirst->bAlive);
 
 		//Ships either side of an edge are seen together: the middle is on the edge, and they're a little way either side of it.
