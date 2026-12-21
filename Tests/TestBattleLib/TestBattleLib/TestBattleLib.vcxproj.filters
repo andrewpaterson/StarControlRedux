@@ -7,25 +7,37 @@
     <Filter Include="Output">
       <UniqueIdentifier>{1445b262-7cf8-43fb-abff-8134db66055d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Battle">
+      <UniqueIdentifier>{7a7e9d02-a901-4a3b-8d9a-e1384138067a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Pilot">
+      <UniqueIdentifier>{a2ceadf2-500d-4bb8-850f-bf272cbdd652}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Drawing">
+      <UniqueIdentifier>{5e886df5-4fcf-4d7a-a7ce-08c4a35f60a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\View">
+      <UniqueIdentifier>{dfa1f6c3-001f-4abf-9383-85ff5101ac2d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TestBattle.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Battle</Filter>
     </ClCompile>
     <ClCompile Include="TestBattleGeometry.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Battle</Filter>
     </ClCompile>
     <ClCompile Include="TestBattleInput.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\View</Filter>
     </ClCompile>
     <ClCompile Include="TestBattleLib.cpp">
       <Filter>Source</Filter>
     </ClCompile>
     <ClCompile Include="TestBattlePilot.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Pilot</Filter>
     </ClCompile>
     <ClCompile Include="TestBattleScene.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\Drawing</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

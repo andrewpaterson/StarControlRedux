@@ -4,30 +4,33 @@
     <Filter Include="Source">
       <UniqueIdentifier>{22376bed-881e-49c0-95b2-731c9a1d3540}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\App">
+      <UniqueIdentifier>{88ae40e7-f2af-445b-aeb9-86dad5ea077a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Battle_Windows.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="Battle_Linux.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="BattleRef.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="BattleApp.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
     <ClCompile Include="BattleTick.cpp">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BattleApp.h">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClInclude>
     <ClInclude Include="BattleTick.h">
-      <Filter>Source</Filter>
+      <Filter>Source\App</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
