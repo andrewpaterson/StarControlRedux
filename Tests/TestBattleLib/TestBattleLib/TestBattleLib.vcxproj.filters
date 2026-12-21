@@ -4,6 +4,9 @@
     <Filter Include="Source">
       <UniqueIdentifier>{7af0adb6-40d1-4183-a4c2-37f0697bba13}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Output">
+      <UniqueIdentifier>{1445b262-7cf8-43fb-abff-8134db66055d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TestBattle.cpp">
@@ -26,5 +29,10 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Log.txt">
+      <Filter>Output</Filter>
+    </None>
   </ItemGroup>
 </Project>
