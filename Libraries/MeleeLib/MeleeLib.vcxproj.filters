@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source">
+      <UniqueIdentifier>{9c49e694-1cad-4567-8a23-01ef5dad5aea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Melee">
+      <UniqueIdentifier>{b724fa5b-fd3d-4830-9d24-d0220afd27b5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Pilot">
+      <UniqueIdentifier>{05586656-7605-486e-94c4-0bf04d5f7995}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Drawing">
+      <UniqueIdentifier>{1a47dd50-8d2a-4736-b866-60caba7b7b9d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\View">
+      <UniqueIdentifier>{63cf08ea-5d4e-4ffa-848e-afc7046fdb34}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Melee.cpp">
+      <Filter>Source\Melee</Filter>
+    </ClCompile>
+    <ClCompile Include="MeleeCanvasDraw.cpp">
+      <Filter>Source\Drawing</Filter>
+    </ClCompile>
+    <ClCompile Include="MeleeGame.cpp">
+      <Filter>Source\Melee</Filter>
+    </ClCompile>
+    <ClCompile Include="MeleeGeometry.cpp">
+      <Filter>Source\Melee</Filter>
+    </ClCompile>
+    <ClCompile Include="MeleeMeshes.cpp">
+      <Filter>Source\Drawing</Filter>
+    </ClCompile>
+    <ClCompile Include="MeleePilot.cpp">
+      <Filter>Source\Pilot</Filter>
+    </ClCompile>
+    <ClCompile Include="MeleeScene.cpp">
+      <Filter>Source\Drawing</Filter>
+    </ClCompile>
+    <ClCompile Include="MeleeShipType.cpp">
+      <Filter>Source\Melee</Filter>
+    </ClCompile>
+    <ClCompile Include="MeleeView.cpp">
+      <Filter>Source\View</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Melee.h">
+      <Filter>Source\Melee</Filter>
+    </ClInclude>
+    <ClInclude Include="MeleeCanvasDraw.h">
+      <Filter>Source\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="MeleeGame.h">
+      <Filter>Source\Melee</Filter>
+    </ClInclude>
+    <ClInclude Include="MeleeGeometry.h">
+      <Filter>Source\Melee</Filter>
+    </ClInclude>
+    <ClInclude Include="MeleeMeshes.h">
+      <Filter>Source\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="MeleePilot.h">
+      <Filter>Source\Pilot</Filter>
+    </ClInclude>
+    <ClInclude Include="MeleeScene.h">
+      <Filter>Source\Drawing</Filter>
+    </ClInclude>
+    <ClInclude Include="MeleeShipType.h">
+      <Filter>Source\Melee</Filter>
+    </ClInclude>
+    <ClInclude Include="MeleeView.h">
+      <Filter>Source\View</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

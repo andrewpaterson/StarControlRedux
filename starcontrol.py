@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Star Control Redux Battle (Release x64) and run it.
+"""Build Star Control Redux Melee (Release x64) and run it.
 
   ./starcontrol.py                  build, then run
   ./starcontrol.py run -- ARGS      build, then run it with these arguments
@@ -8,7 +8,7 @@
   ./starcontrol.py rebuild          clean, then build
   ./starcontrol.py clean            remove what the build made (the folder and its CMake cache stay)
 
-The build is in ../build/Battle and it runs from Battle/Battle.
+The build is in ../build/Melee and it runs from Melee/Melee.
 JOBS sets how many compiles run at once (default: every core).
 """
 
@@ -17,12 +17,12 @@ import os
 import subprocess
 import sys
 
-NAME = "Star Control Redux Battle"
+NAME = "Star Control Redux Melee"
 REPO = os.path.dirname(os.path.abspath(__file__))
-SOURCE = os.path.join(REPO, "Battle")
-BUILD = os.path.normpath(os.path.join(REPO, "..", "build", "Battle"))
-TARGET = "Battle"
-RUN_FOLDER = os.path.join(REPO, "Battle", "Battle")
+SOURCE = os.path.join(REPO, "Melee")
+BUILD = os.path.normpath(os.path.join(REPO, "..", "build", "Melee"))
+TARGET = "Melee"
+RUN_FOLDER = os.path.join(REPO, "Melee", "Melee")
 
 
 def call(command):
