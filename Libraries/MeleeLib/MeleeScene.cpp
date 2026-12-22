@@ -154,19 +154,19 @@ void CMeleeScene::Init(CMelee* pcMelee, Ptr<CMeshEditor> pFirstShip, Ptr<CMeshEd
 {
 	PreInit();
 
-	mpScene = OMalloc<CScene>();
-	mpStars = OMalloc<CMeleeInstances>(mpScene, MeleeMeshStars());
-	mpPlanet = OMalloc<CMeleeInstances>(mpScene, MeleeMeshPlanet(pcMelee->GetPlanetRadius()));
-	mpFirstShip = OMalloc<CMeleeInstances>(mpScene, pFirstShip);
-	mpFirstFlame = OMalloc<CMeleeInstances>(mpScene, pFirstFlame);
-	mpSecondShip = OMalloc<CMeleeInstances>(mpScene, pSecondShip);
-	mpSecondFlame = OMalloc<CMeleeInstances>(mpScene, pSecondFlame);
-	mpBeams = OMalloc<CMeleeInstances>(mpScene, MeleeMeshBeam());
-	mpBolts = OMalloc<CMeleeInstances>(mpScene, MeleeMeshBolt());
-	mpSeekers = OMalloc<CMeleeInstances>(mpScene, MeleeMeshSeeker());
-	mpHits = OMalloc<CMeleeInstances>(mpScene, MeleeMeshHit());
-	mpBursts = OMalloc<CMeleeInstances>(mpScene, MeleeMeshBurst());
-	mpExplosions = OMalloc<CMeleeInstances>(mpScene, MeleeMeshExplosion());
+	mpScene = OTMalloc<CScene>();
+	mpStars = OTMalloc<CMeleeInstances>(mpScene, MeleeMeshStars());
+	mpPlanet = OTMalloc<CMeleeInstances>(mpScene, MeleeMeshPlanet(pcMelee->GetPlanetRadius()));
+	mpFirstShip = OTMalloc<CMeleeInstances>(mpScene, pFirstShip);
+	mpFirstFlame = OTMalloc<CMeleeInstances>(mpScene, pFirstFlame);
+	mpSecondShip = OTMalloc<CMeleeInstances>(mpScene, pSecondShip);
+	mpSecondFlame = OTMalloc<CMeleeInstances>(mpScene, pSecondFlame);
+	mpBeams = OTMalloc<CMeleeInstances>(mpScene, MeleeMeshBeam());
+	mpBolts = OTMalloc<CMeleeInstances>(mpScene, MeleeMeshBolt());
+	mpSeekers = OTMalloc<CMeleeInstances>(mpScene, MeleeMeshSeeker());
+	mpHits = OTMalloc<CMeleeInstances>(mpScene, MeleeMeshHit());
+	mpBursts = OTMalloc<CMeleeInstances>(mpScene, MeleeMeshBurst());
+	mpExplosions = OTMalloc<CMeleeInstances>(mpScene, MeleeMeshExplosion());
 	msMiddle = pcMelee->GetPlanet();
 	mfHalfAcross = MELEE_SCENE_MARGIN;
 	mfHalfUp = MELEE_SCENE_MARGIN;
@@ -225,17 +225,17 @@ void CMeleeScene::AddLights(void)
 	SFloat4x4	sTurn;
 	SFloat4x4	sTilt;
 
-	pLight = OMalloc<CLight>();
+	pLight = OTMalloc<CLight>();
 	pLight->meType = LT_Ambient;
 	pLight->mfIntensity = 0.45f;
 	pLight->msColour.Init(1.0f, 1.0f, 1.0f, 1.0f);
 	mpScene->mapLights.Add(pLight);
 
-	pLight = OMalloc<CLight>();
+	pLight = OTMalloc<CLight>();
 	pLight->meType = LT_Directional;
 	pLight->mfIntensity = 0.7f;
 	pLight->msColour.Init(1.0f, 1.0f, 1.0f, 1.0f);
-	pLight->mpConnection = OMalloc<CConnection>();
+	pLight->mpConnection = OTMalloc<CConnection>();
 	Float4x4RotationY(&sTurn, 0.6f);
 	Float4x4RotationX(&sTilt, -1.05f);
 	Float4x4Multiply(&pLight->mpConnection->msWorldMatrix, &sTilt, &sTurn);

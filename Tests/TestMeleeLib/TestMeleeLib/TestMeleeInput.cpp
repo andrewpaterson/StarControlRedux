@@ -21,6 +21,7 @@ along with Codaphela TestMeleeLib.  If not, see <http://www.gnu.org/licenses/>.
 #include <string.h>
 #include "BaseLib/FileUtil.h"
 #include "BaseLib/GlobalMemory.h"
+#include "BaseLib/GlobalMemoryAllocator.h"
 #include "StandardLib/ClassDefines.h"
 #include "StandardLib/Objects.h"
 #include "InputLib/Input.h"
@@ -184,26 +185,26 @@ void TestMeleeInputFromKeyboard(void)
 		float32						fSpeed;
 		int32						i;
 
-		pNativeFactory = OMalloc<CWinRefWindowFactory>(&gcMemoryAllocator, 320, 240, szDirectory);
-		pWindow = OMalloc<CWindow>("Melee Input", &pNativeFactory, OMalloc<CTestMeleeInputTick>(), pNull, CFT_RGB, CCO_RGB, CRGB_24bit, ARGB_None);
+		pNativeFactory = OTMalloc<CWinRefWindowFactory>(&gcMemoryAllocator, 320, 240, szDirectory);
+		pWindow = OTMalloc<CWindow>("Melee Input", &pNativeFactory, OTMalloc<CTestMeleeInputTick>(), pNull, CFT_RGB, CCO_RGB, CRGB_24bit, ARGB_None);
 		ORoot()->Add(pWindow);
 		pWindow->SetContinuous(true);
 
-		pTheme = OMalloc<CWindowTheme>(Ptr<CFont>());
+		pTheme = OTMalloc<CWindowTheme>(Ptr<CFont>());
 		pTheme->SetColour(TC_Editor, Set32BitColour((uint8)40, (uint8)44, (uint8)52));
-		pView = OMalloc<CMeleeView>(pWindow, pTheme, false);
+		pView = OTMalloc<CMeleeView>(pWindow, pTheme, false);
 		pView->SetKeySeconds(0.0f);  //To begin with, a control is on only while its key is down.
 		pGame = pView->GetGame();
-		pGrid = OMalloc<CGridContainer>(pWindow);
+		pGrid = OTMalloc<CGridContainer>(pWindow);
 		pGrid->AddComponent(pView, 0, 0, 1, 1, 1, 1);
 		pWindow->SetContainer(pGrid);
 
-		pInput = OMalloc<CInput>((CNativeInput*)NULL);
+		pInput = OTMalloc<CInput>((CNativeInput*)NULL);
 		ORoot()->Add(pInput);
 		AssertTrue(pInput->Read(TEST_MELEE_INPUT_XML));
 		cRaw.Init(&cComponentInput);
 		AssertTrue(pInput->AddNativeInput(&cRaw));
-		pInputSource = OMalloc<CWindowInputSource>(pInput);
+		pInputSource = OTMalloc<CWindowInputSource>(pInput);
 		cComponentInput.Init(&pInputSource, &pWindow);
 		AssertSize(1, cComponentInput.AddKeyboards());
 		pWindow->SetComponentInput(&cComponentInput);

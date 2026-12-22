@@ -90,8 +90,8 @@ bool CMeleeApp::Setup(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNat
 	Ptr<CFont>				pWhite;
 	Ptr<CClearCanvasDraw>	pBackground;
 
-	pBackground = OMalloc<CClearCanvasDraw>(0);  //Coloured once there is a theme.
-	mpWindow = OMalloc<CWindow>("Melee", pcNativeFactory, OMalloc<CMeleeTick>(this), pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
+	pBackground = OTMalloc<CClearCanvasDraw>(0);  //Coloured once there is a theme.
+	mpWindow = OTMalloc<CWindow>("Melee", pcNativeFactory, OTMalloc<CMeleeTick>(this), pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
 	mpWindow->SetContinuous(true);
 
 	//The font is white and coloured as it is drawn.
@@ -99,30 +99,30 @@ bool CMeleeApp::Setup(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNat
 	mbValid = pWhite.IsNotNull();
 	if (mbValid)
 	{
-		mpFontColours = OMalloc<CFontColours>(pWhite);
+		mpFontColours = OTMalloc<CFontColours>(pWhite);
 		mpTheme = CJewelTheme::CreateDarkTheme(mpWindow, mpFontColours);
 		pBackground->SetColour(mpTheme->GetColour(TC_Panel));
 
-		mpView = OMalloc<CMeleeView>(mpWindow, mpTheme, getenv(MELEE_NO_VULKAN_VARIABLE) == NULL);
+		mpView = OTMalloc<CMeleeView>(mpWindow, mpTheme, getenv(MELEE_NO_VULKAN_VARIABLE) == NULL);
 		if (getenv(MELEE_DEMO_VARIABLE) != NULL)
 		{
 			mpView->GetGame()->SetComputer(0, true);
 			mpView->GetGame()->SetComputer(1, true);
 		}
 		MakeBars();
-		mpStatus = OMalloc<CLabel>(mpWindow, mpFontColours->GetFont(mpTheme->GetColour(TC_Icon)), "");
+		mpStatus = OTMalloc<CLabel>(mpWindow, mpFontColours->GetFont(mpTheme->GetColour(TC_Icon)), "");
 
-		mpMain = OMalloc<CGridContainer>(mpWindow);
+		mpMain = OTMalloc<CGridContainer>(mpWindow);
 		mpMain->AddComponent(mpBars, 0, 0, 1, 1, 1, 0);
 		mpMain->AddComponent(mpView, 0, 1, 1, 1, 1, 1);
 		mpMain->AddComponent(mpStatus, 0, 2, 1, 1, 1, 0);
 		mpWindow->SetContainer(mpMain);
 		ShowMelee();
 
-		mpInput = OMalloc<CInput>((CNativeInput*)NULL);
+		mpInput = OTMalloc<CInput>((CNativeInput*)NULL);
 		mbValid = mpInput->Read((char*)szInputDirectory);
 		mpInput->AddNativeInput(pcNativeInput);
-		mpInputSource = OMalloc<CWindowInputSource>(mpInput);
+		mpInputSource = OTMalloc<CWindowInputSource>(mpInput);
 		mcComponentInput.Init(&mpInputSource, &mpWindow);
 		mbInputs = true;
 		mcComponentInput.AddKeyboards();
@@ -155,29 +155,29 @@ void CMeleeApp::MakeBars(void)
 	sHull = mpTheme->GetColour(TC_Success);
 	sEnergy = mpTheme->GetColour(TC_Accent);
 
-	mpFirstName = OMalloc<CLabel>(mpWindow, pFont, "");
-	mpFirstHull = OMalloc<CProgressBar>(mpWindow, sTrack, sHull, MELEE_APP_BAR_HEIGHT);
-	mpFirstEnergy = OMalloc<CProgressBar>(mpWindow, sTrack, sEnergy, MELEE_APP_BAR_HEIGHT);
-	mpSecondName = OMalloc<CLabel>(mpWindow, pFont, "");
-	mpSecondHull = OMalloc<CProgressBar>(mpWindow, sTrack, sHull, MELEE_APP_BAR_HEIGHT);
-	mpSecondEnergy = OMalloc<CProgressBar>(mpWindow, sTrack, sEnergy, MELEE_APP_BAR_HEIGHT);
+	mpFirstName = OTMalloc<CLabel>(mpWindow, pFont, "");
+	mpFirstHull = OTMalloc<CProgressBar>(mpWindow, sTrack, sHull, MELEE_APP_BAR_HEIGHT);
+	mpFirstEnergy = OTMalloc<CProgressBar>(mpWindow, sTrack, sEnergy, MELEE_APP_BAR_HEIGHT);
+	mpSecondName = OTMalloc<CLabel>(mpWindow, pFont, "");
+	mpSecondHull = OTMalloc<CProgressBar>(mpWindow, sTrack, sHull, MELEE_APP_BAR_HEIGHT);
+	mpSecondEnergy = OTMalloc<CProgressBar>(mpWindow, sTrack, sEnergy, MELEE_APP_BAR_HEIGHT);
 
 	mpFirstHull->SetAlignment(CSH_Stretch, CSV_Center);
 	mpFirstEnergy->SetAlignment(CSH_Stretch, CSV_Center);
 	mpSecondHull->SetAlignment(CSH_Stretch, CSV_Center);
 	mpSecondEnergy->SetAlignment(CSH_Stretch, CSV_Center);
 
-	mpBars = OMalloc<CGridContainer>(mpWindow);
+	mpBars = OTMalloc<CGridContainer>(mpWindow);
 	mpBars->SetAlignment(CSH_Stretch, CSV_Stretch);
 	mpBars->SetInsets(4, 8, 4, 8);
 	mpBars->AddComponent(mpFirstName, 0, 0, 1, 1, 0, 0);
 	mpBars->AddComponent(mpFirstHull, 1, 0, 1, 1, 2, 0);
-	mpBars->AddComponent(OMalloc<CLabel>(mpWindow, pFont, MELEE_APP_GAP), 2, 0, 1, 1, 0, 0);
+	mpBars->AddComponent(OTMalloc<CLabel>(mpWindow, pFont, MELEE_APP_GAP), 2, 0, 1, 1, 0, 0);
 	mpBars->AddComponent(mpFirstEnergy, 3, 0, 1, 1, 1, 0);
-	mpBars->AddComponent(OMalloc<CLabel>(mpWindow, pFont, MELEE_APP_WIDE_GAP), 4, 0, 1, 1, 0, 0);
+	mpBars->AddComponent(OTMalloc<CLabel>(mpWindow, pFont, MELEE_APP_WIDE_GAP), 4, 0, 1, 1, 0, 0);
 	mpBars->AddComponent(mpSecondName, 5, 0, 1, 1, 0, 0);
 	mpBars->AddComponent(mpSecondHull, 6, 0, 1, 1, 2, 0);
-	mpBars->AddComponent(OMalloc<CLabel>(mpWindow, pFont, MELEE_APP_GAP), 7, 0, 1, 1, 0, 0);
+	mpBars->AddComponent(OTMalloc<CLabel>(mpWindow, pFont, MELEE_APP_GAP), 7, 0, 1, 1, 0, 0);
 	mpBars->AddComponent(mpSecondEnergy, 8, 0, 1, 1, 1, 0);
 }
 
@@ -402,7 +402,7 @@ void CMeleeApp::Snapshot(Ptr<CWindow> pWindow)
 	{
 		szFilename = getenv(MELEE_SNAPSHOT_VARIABLE);
 		cFileUtil.TouchDir(szFilename, true);
-		SavePNG(pWindow->GetCanvas()->GetImageOrNull(), (char*)szFilename);
+		SavePNG(pWindow->GetCanvas()->ReadPixels(), (char*)szFilename);
 		mbExit = mbExit || (getenv(MELEE_EXIT_VARIABLE) != NULL);
 	}
 	miSnapshotTicks--;
@@ -455,7 +455,7 @@ bool RunMeleeApp(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNativeIn
 	//Validating every object each time one changes is too slow for the text's glyphs.  They are validated once at the end.
 	gcObjects.DisableValidation();
 
-	pApp = OMalloc<CMeleeApp>();
+	pApp = OTMalloc<CMeleeApp>();
 	ORoot()->Add(pApp);
 	bResult = pApp->Setup(pcNativeFactory, pcNativeInput, szInputDirectory);
 	bResult = bResult && pApp->Run();

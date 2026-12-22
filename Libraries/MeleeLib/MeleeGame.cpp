@@ -51,7 +51,7 @@ void CMeleeGame::Init(void)
 	msPlayers.abComputer[0] = false;
 	msPlayers.abComputer[1] = true;
 	mbBegun = false;
-	mpScene = OMalloc<CMeleeScene>(&mcMelee, pFirstMesh, MeleeMeshKestrelFlame(), pSecondMesh, MeleeMeshBulwarkFlame());
+	mpScene = OTMalloc<CMeleeScene>(&mcMelee, pFirstMesh, MeleeMeshKestrelFlame(), pSecondMesh, MeleeMeshBulwarkFlame());
 
 	PostInit();
 }

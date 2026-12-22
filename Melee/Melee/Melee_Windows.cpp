@@ -22,6 +22,7 @@ along with Codaphela Melee.  If not, see <http://www.gnu.org/licenses/>.
 #include <windows.h>
 #include "BaseLib/LeakDetector.h"
 #include "BaseLib/GlobalMemory.h"
+#include "BaseLib/GlobalMemoryAllocator.h"
 #include "StandardLib/Objects.h"
 #include "WinGdiLib/WinGDIWindowFactory.h"
 #include "WinInputLib/WinInput.h"
@@ -46,7 +47,7 @@ int PASCAL WinMain(HINSTANCE hInstance,	HINSTANCE hPrevInstance, LPTSTR lpCmdLin
 		CWinInput					cWinInput;
 
 		//Rooted while Melee runs.  Its windows hold it too, so it's freed after the last of them.
-		pNativeFactory = OMalloc<CWinGDIWindowFactory>(&gcMemoryAllocator, hInstance, hPrevInstance, nCmdShow, "Melee");
+		pNativeFactory = OTMalloc<CWinGDIWindowFactory>(&gcMemoryAllocator, hInstance, hPrevInstance, nCmdShow, "Melee");
 		ORoot()->Add(pNativeFactory);
 
 		//The app's input reads the devices from the XML, then adds these.

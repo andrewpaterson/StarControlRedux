@@ -68,7 +68,7 @@ static Ptr<CMeshEditor> MeleeMeshBegin(SMeleeMeshMaker* psMaker)
 {
 	Ptr<CMeshEditor>	pEditor;
 
-	pEditor = OMalloc<CMeshEditor>(OMalloc<CMesh>());
+	pEditor = OTMalloc<CMeshEditor>(OTMalloc<CMesh>());
 	pEditor->mpMesh->mcNormals.mbInUse = true;
 	pEditor->mpMesh->mcMaterials.mbInUse = true;
 	psMaker->pcEditor = &pEditor;
@@ -89,7 +89,7 @@ static void MeleeMeshColour(SMeleeMeshMaker* psMaker, float32 fAlpha, float32 fR
 	CMesh*			pcMesh;
 
 	pcMesh = &psMaker->pcEditor->mpMesh;
-	pMaterial = OMalloc<CMaterial>();
+	pMaterial = OTMalloc<CMaterial>();
 	pMaterial->msProperties.mcDiffuseColour.Init(fAlpha, fRed, fGreen, fBlue);
 	pcMesh->mcMaterials.mapMaterials.Add(pMaterial);
 	psMaker->iSlot = (int)pcMesh->mcMaterials.mapMaterials.NumElements() - 1;

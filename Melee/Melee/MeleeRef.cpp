@@ -19,6 +19,7 @@ along with Codaphela Melee.  If not, see <http://www.gnu.org/licenses/>.
 
 ** ------------------------------------------------------------------------ **/
 #include "BaseLib/GlobalMemory.h"
+#include "BaseLib/GlobalMemoryAllocator.h"
 #include "StandardLib/Objects.h"
 #include "WinRefLib/WinRefWindowFactory.h"
 #include "WinRefLib/WinRefInput.h"
@@ -53,7 +54,7 @@ int __cdecl main(void)
 		CInt32Rect					cScreen;
 
 		//Rooted while Melee runs.  Its windows hold it too, so it's freed after the last of them.
-		pNativeFactory = OMalloc<CWinRefWindowFactory>(&gcMemoryAllocator, MELEE_REF_WINDOW_WIDTH, MELEE_REF_WINDOW_HEIGHT, (char*)NULL);
+		pNativeFactory = OTMalloc<CWinRefWindowFactory>(&gcMemoryAllocator, MELEE_REF_WINDOW_WIDTH, MELEE_REF_WINDOW_HEIGHT, (char*)NULL);
 		ORoot()->Add(pNativeFactory);
 		cScreen.Init(0, 0, MELEE_REF_SCREEN_WIDTH, MELEE_REF_SCREEN_HEIGHT);
 		pNativeFactory->SetScreenArea(&cScreen);

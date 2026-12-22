@@ -62,8 +62,8 @@ void CMeleeView::Init(Ptr<CWindow> pWindow, Ptr<CWindowTheme> pTheme, bool bVulk
 
 	PreInit();
 
-	mpGame = OMalloc<CMeleeGame>();
-	mpDraw = OMalloc<CMeleeCanvasDraw>(pTheme);
+	mpGame = OTMalloc<CMeleeGame>();
+	mpDraw = OTMalloc<CMeleeCanvasDraw>(pTheme);
 	CCanvas::Init(pWindow, mpDraw);
 	miLastAdvance = 0;
 	mfKeySeconds = MELEE_VIEW_KEY_SECONDS;

@@ -23,6 +23,7 @@ along with Codaphela TestMeleeLib.  If not, see <http://www.gnu.org/licenses/>.
 #include <string.h>
 #include "BaseLib/FileUtil.h"
 #include "BaseLib/GlobalMemory.h"
+#include "BaseLib/GlobalMemoryAllocator.h"
 #include "StandardLib/ClassDefines.h"
 #include "StandardLib/Objects.h"
 #include "SupportLib/PNGWriter.h"
@@ -207,7 +208,7 @@ void TestMeleeSceneMeshes(void)
 
 		//A mesh that's all in a line has no outline, and the type keeps the one it had.
 		MeleeShipKestrel(&cType);
-		apEditors[0] = OMalloc<CMeshEditor>(OMalloc<CMesh>());
+		apEditors[0] = OTMalloc<CMeshEditor>(OTMalloc<CMesh>());
 		apEditors[0]->AddCorner(0.0f, 0.0f, 0.0f);
 		apEditors[0]->AddCorner(1.0f, 0.0f, 0.0f);
 		apEditors[0]->AddCorner(2.0f, 0.0f, 0.0f);
@@ -271,7 +272,7 @@ void TestMeleeSceneFollowsMelee(void)
 		size				uiStill;
 		size				uiBolts;
 
-		pGame = OMalloc<CMeleeGame>();
+		pGame = OTMalloc<CMeleeGame>();
 		ORoot()->Add(pGame);
 		pGame->SetComputer(1, false);
 		pScene = pGame->GetScene();
@@ -408,7 +409,7 @@ void TestMeleeSceneComputerPlays(void)
 		CMelee*				pcMelee;
 		int32				i;
 
-		pGame = OMalloc<CMeleeGame>();
+		pGame = OTMalloc<CMeleeGame>();
 		ORoot()->Add(pGame);
 		AssertTrue(pGame->IsWaiting());
 		pGame->SetComputer(0, true);
@@ -523,17 +524,17 @@ void TestMeleeViewDrawnAndFlown(void)
 		int32					iShipOffset;
 		float32					fBefore;
 
-		pNativeFactory = OMalloc<CWinRefWindowFactory>(&gcMemoryAllocator, TEST_MELEE_VIEW_WIDTH, TEST_MELEE_VIEW_HEIGHT, szDirectory);
-		pWindow = OMalloc<CWindow>("Melee View", &pNativeFactory, OMalloc<CTestMeleeViewTick>(), pNull, CFT_RGB, CCO_RGB, CRGB_24bit, ARGB_None);
+		pNativeFactory = OTMalloc<CWinRefWindowFactory>(&gcMemoryAllocator, TEST_MELEE_VIEW_WIDTH, TEST_MELEE_VIEW_HEIGHT, szDirectory);
+		pWindow = OTMalloc<CWindow>("Melee View", &pNativeFactory, OTMalloc<CTestMeleeViewTick>(), pNull, CFT_RGB, CCO_RGB, CRGB_24bit, ARGB_None);
 		ORoot()->Add(pWindow);
 
-		pTheme = OMalloc<CWindowTheme>(Ptr<CFont>());
+		pTheme = OTMalloc<CWindowTheme>(Ptr<CFont>());
 		pTheme->SetColour(TC_Editor, Set32BitColour((uint8)40, (uint8)44, (uint8)52));
-		pView = OMalloc<CMeleeView>(pWindow, pTheme, false);
+		pView = OTMalloc<CMeleeView>(pWindow, pTheme, false);
 		pView->SetKeySeconds(0.0f);  //A control is on only while its key is down: TestMeleeInput has them kept on.
 		pDraw = pView->GetDraw();
 		pGame = pView->GetGame();
-		pGrid = OMalloc<CGridContainer>(pWindow);
+		pGrid = OTMalloc<CGridContainer>(pWindow);
 		pGrid->SetAlignment(CSH_Stretch, CSV_Stretch);
 		pGrid->AddComponent(pView, 0, 0, 1, 1, 1, 1);
 		pWindow->SetContainer(pGrid);
