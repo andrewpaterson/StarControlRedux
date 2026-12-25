@@ -37,12 +37,6 @@ along with Codaphela Melee.  If not, see <http://www.gnu.org/licenses/>.
 #include "MeleeApp.h"
 
 
-#define MELEE_SNAPSHOT_VARIABLE				"MELEE_SNAPSHOT"
-#define MELEE_SNAPSHOT_SECONDS_VARIABLE		"MELEE_SNAPSHOT_SECONDS"
-#define MELEE_EXIT_VARIABLE					"MELEE_EXIT"
-#define MELEE_DEMO_VARIABLE					"MELEE_DEMO"
-#define MELEE_NO_VULKAN_VARIABLE			"MELEE_NO_VULKAN"
-
 #define MELEE_KEYS_TEXT						"First ship: A D turn, W thrust, Space S fire.   Second: cursor keys, down and / fire.   1, 2: the computer flies it.   Enter: start again.   V: drawn by "
 #define MELEE_APP_GAP						"  "
 #define MELEE_APP_WIDE_GAP					"        "
@@ -55,24 +49,65 @@ along with Codaphela Melee.  If not, see <http://www.gnu.org/licenses/>.
 //////////////////////////////////////////////////////////////////////////
 void CMeleeApp::Init(void)
 {
-	const char*	szSeconds;
-	int32		iTicks;
-
 	PreInit();
 
 	mbValid = false;
 	mbInputs = false;
 	mbExit = false;
-	mbSnapshot = getenv(MELEE_SNAPSHOT_VARIABLE) != NULL;
+	mbSnapshot = false;
+	mbSnapshotExit = false;
+	mbDemo = false;
+	mbVulkan = true;
+	mszSnapshot.Init();
 	miSnapshotTicks = -1;
-	if (mbSnapshot)
-	{
-		szSeconds = getenv(MELEE_SNAPSHOT_SECONDS_VARIABLE);
-		iTicks = (szSeconds != NULL) ? (int32)(atof(szSeconds) / MELEE_APP_SNAPSHOT_STEP) : 0;
-		miSnapshotTicks = (iTicks > MELEE_APP_SNAPSHOT_TICKS) ? iTicks : MELEE_APP_SNAPSHOT_TICKS;
-	}
 
 	PostInit();
+}
+
+
+//////////////////////////////////////////////////////////////////////////
+//
+// The class's comment says what they are.  One it doesn't have, or that
+// has no value after it, does nothing.
+//
+//////////////////////////////////////////////////////////////////////////
+void CMeleeApp::ReadArguments(int argc, char* argv[])
+{
+	int32	iTicks;
+	int		i;
+
+	iTicks = 0;
+	for (i = 1; i < argc; i++)
+	{
+		if (StringCompare(argv[i], MELEE_ARGUMENT_EXIT) == 0)
+		{
+			mbSnapshotExit = true;
+		}
+		else if (StringCompare(argv[i], MELEE_ARGUMENT_DEMO) == 0)
+		{
+			mbDemo = true;
+		}
+		else if (StringCompare(argv[i], MELEE_ARGUMENT_NO_VULKAN) == 0)
+		{
+			mbVulkan = false;
+		}
+		else if (i + 1 < argc)
+		{
+			if (StringCompare(argv[i], MELEE_ARGUMENT_SNAPSHOT) == 0)
+			{
+				mszSnapshot.Set(argv[i + 1]);
+				mbSnapshot = true;
+			}
+			else if (StringCompare(argv[i], MELEE_ARGUMENT_SNAPSHOT_SECONDS) == 0)
+			{
+				iTicks = (int32)(atof(argv[i + 1]) / MELEE_APP_SNAPSHOT_STEP);
+			}
+		}
+	}
+	if (mbSnapshot)
+	{
+		miSnapshotTicks = (iTicks > MELEE_APP_SNAPSHOT_TICKS) ? iTicks : MELEE_APP_SNAPSHOT_TICKS;
+	}
 }
 
 
@@ -85,11 +120,12 @@ void CMeleeApp::Init(void)
 // the root rather than as an unrooted graph.
 //
 //////////////////////////////////////////////////////////////////////////
-bool CMeleeApp::Setup(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNativeInput, const char* szInputDirectory)
+bool CMeleeApp::Setup(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNativeInput, const char* szInputDirectory, int argc, char* argv[])
 {
 	Ptr<CFont>				pWhite;
 	Ptr<CClearCanvasDraw>	pBackground;
 
+	ReadArguments(argc, argv);
 	pBackground = OTMalloc<CClearCanvasDraw>(0);  //Coloured once there is a theme.
 	mpWindow = OTMalloc<CWindow>("Melee", pcNativeFactory, OTMalloc<CMeleeTick>(this), pBackground, CFT_RGBX, CCO_BGR, CRGB_24bit, ARGB_8bit);
 	mpWindow->SetContinuous(true);
@@ -103,8 +139,8 @@ bool CMeleeApp::Setup(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNat
 		mpTheme = CJewelTheme::CreateDarkTheme(mpWindow, mpFontColours);
 		pBackground->SetColour(mpTheme->GetColour(TC_Panel));
 
-		mpView = OTMalloc<CMeleeView>(mpWindow, mpTheme, getenv(MELEE_NO_VULKAN_VARIABLE) == NULL);
-		if (getenv(MELEE_DEMO_VARIABLE) != NULL)
+		mpView = OTMalloc<CMeleeView>(mpWindow, mpTheme, mbVulkan);
+		if (mbDemo)
 		{
 			mpView->GetGame()->SetComputer(0, true);
 			mpView->GetGame()->SetComputer(1, true);
@@ -208,6 +244,10 @@ void CMeleeApp::Class(void)
 	U_Bool(mbInputs);
 	U_Bool(mbExit);
 	U_Bool(mbSnapshot);
+	U_Bool(mbSnapshotExit);
+	U_Bool(mbDemo);
+	U_Bool(mbVulkan);
+	U_String(mszSnapshot);
 	U_Int32(miSnapshotTicks);
 }
 
@@ -224,6 +264,7 @@ void CMeleeApp::Free(void)
 	{
 		mcComponentInput.Kill();
 	}
+	mszSnapshot.Kill();
 }
 
 
@@ -389,21 +430,19 @@ void CMeleeApp::SetLabel(Ptr<CLabel> pLabel, const char* szText)
 
 //////////////////////////////////////////////////////////////////////////
 //
-// Counts the ticks down, then saves the window as MELEE_SNAPSHOT's file.
-// With MELEE_EXIT the window then closes.
+// Counts the ticks down, then saves the window as --snapshot's file.
+// With --exit the window then closes.
 //
 //////////////////////////////////////////////////////////////////////////
 void CMeleeApp::Snapshot(Ptr<CWindow> pWindow)
 {
 	CFileUtil		cFileUtil;
-	const char*		szFilename;
 
 	if (miSnapshotTicks == 0)
 	{
-		szFilename = getenv(MELEE_SNAPSHOT_VARIABLE);
-		cFileUtil.TouchDir(szFilename, true);
-		SavePNG(pWindow->GetCanvas()->ReadPixels(), (char*)szFilename);
-		mbExit = mbExit || (getenv(MELEE_EXIT_VARIABLE) != NULL);
+		cFileUtil.TouchDir(mszSnapshot.Text(), true);
+		SavePNG(pWindow->GetCanvas()->ReadPixels(), mszSnapshot.Text());
+		mbExit = mbExit || mbSnapshotExit;
 	}
 	miSnapshotTicks--;
 }
@@ -447,7 +486,7 @@ void KillMeleeGlobals(void)
 // WinInputLib's XML device descriptions.
 //
 //////////////////////////////////////////////////////////////////////////
-bool RunMeleeApp(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNativeInput, const char* szInputDirectory)
+bool RunMeleeApp(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNativeInput, const char* szInputDirectory, int argc, char* argv[])
 {
 	Ptr<CMeleeApp>	pApp;
 	bool			bResult;
@@ -457,7 +496,7 @@ bool RunMeleeApp(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNativeIn
 
 	pApp = OTMalloc<CMeleeApp>();
 	ORoot()->Add(pApp);
-	bResult = pApp->Setup(pcNativeFactory, pcNativeInput, szInputDirectory);
+	bResult = pApp->Setup(pcNativeFactory, pcNativeInput, szInputDirectory, argc, argv);
 	bResult = bResult && pApp->Run();
 	ORoot()->Remove(pApp);
 	pApp = NULL;

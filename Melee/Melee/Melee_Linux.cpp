@@ -33,7 +33,7 @@ along with Codaphela Melee.  If not, see <http://www.gnu.org/licenses/>.
 // WinInputLib's XML are found relative to it.
 //
 //////////////////////////////////////////////////////////////////////////
-int main(void)
+int main(int argc, char* argv[])
 {
 	bool	bResult;
 
@@ -52,7 +52,7 @@ int main(void)
 			cX11Input.Init();
 			pNativeFactory->SetInput(&cX11Input);
 
-			bResult = RunMeleeApp(&pNativeFactory, &cX11Input, "../../../CommonLibraries/Libraries/WinInputLib/xml");
+			bResult = RunMeleeApp(&pNativeFactory, &cX11Input, "../../../CommonLibraries/Libraries/WinInputLib/xml", argc, argv);
 
 			pNativeFactory->SetInput(NULL);
 			cX11Input.Kill();

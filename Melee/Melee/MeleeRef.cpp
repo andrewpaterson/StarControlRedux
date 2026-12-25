@@ -37,12 +37,12 @@ along with Codaphela Melee.  If not, see <http://www.gnu.org/licenses/>.
 //
 // Melee on the reference screen, drawn into memory with nothing on any
 // display: for looking at what it draws where there's no screen, with
-// MELEE_SNAPSHOT=file and MELEE_EXIT (see CMeleeApp).  Run from the
+// --snapshot <file> and --exit (see CMeleeApp).  Run from the
 // Melee directory, as on a screen.  Nothing outside it can press a key,
-// so MELEE_DEMO has the computer fly both ships.
+// so --demo has the computer fly both ships.
 //
 //////////////////////////////////////////////////////////////////////////
-int __cdecl main(void)
+int __cdecl main(int argc, char* argv[])
 {
 	bool	bResult;
 
@@ -60,7 +60,7 @@ int __cdecl main(void)
 		pNativeFactory->SetScreenArea(&cScreen);
 
 		cRefInput.Init();
-		bResult = RunMeleeApp(&pNativeFactory, &cRefInput, "../../../CommonLibraries/Libraries/WinInputLib/xml");
+		bResult = RunMeleeApp(&pNativeFactory, &cRefInput, "../../../CommonLibraries/Libraries/WinInputLib/xml", argc, argv);
 		cRefInput.Kill();
 
 		ORoot()->Remove(pNativeFactory);

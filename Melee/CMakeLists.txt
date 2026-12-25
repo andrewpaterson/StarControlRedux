@@ -13,6 +13,9 @@
 #   cmake --build build/Melee
 #   cd StarControlRedux/Melee/Melee && ../../../build/Melee/Melee
 #
+# Its arguments are in MeleeApp.h (CMeleeApp): --demo has the computer fly both ships, and --snapshot <file> --exit saves
+# a picture of its window and closes it.
+#
 # Add -DBASELIB_ASAN=ON for AddressSanitizer and LeakSanitizer.
 #
 # The targets are read from Melee.sln (codaphela_solution): the libraries its GCC-x64 rows build, each one's sources

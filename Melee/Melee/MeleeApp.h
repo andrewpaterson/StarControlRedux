@@ -37,8 +37,14 @@ along with Codaphela Melee.  If not, see <http://www.gnu.org/licenses/>.
 
 
 #define MELEE_APP_BAR_HEIGHT		10
-#define MELEE_APP_SNAPSHOT_TICKS	10				//The fewest ticks before MELEE_SNAPSHOT's image is saved, so everything has been laid out and drawn.
+#define MELEE_APP_SNAPSHOT_TICKS	10				//The fewest ticks before --snapshot's image is saved, so everything has been laid out and drawn.
 #define MELEE_APP_SNAPSHOT_STEP		(1.0f / 60.0f)	//How far each tick moves the battle on while a snapshot is waited for.
+
+#define MELEE_ARGUMENT_SNAPSHOT			"--snapshot"			//A file the window is saved to as a PNG.
+#define MELEE_ARGUMENT_SNAPSHOT_SECONDS	"--snapshot-seconds"	//How much of the battle is played before it.
+#define MELEE_ARGUMENT_EXIT				"--exit"				//The window closes once the snapshot is saved.
+#define MELEE_ARGUMENT_DEMO				"--demo"				//The computer flies both ships.
+#define MELEE_ARGUMENT_NO_VULKAN		"--no-vulkan"			//The battle is drawn by the rasteriser.
 
 
 //A battle between two ships in a window: along the top each ship's name, who flies it, and its hull and energy as bars;
@@ -49,10 +55,10 @@ along with Codaphela Melee.  If not, see <http://www.gnu.org/licenses/>.
 //The battle waits for a player's first key before it begins, and stands still while the window isn't the active one;
 //the status says which.
 //
-//From the environment: MELEE_SNAPSHOT=file saves the window as a PNG there, after MELEE_SNAPSHOT_SECONDS of the battle
-//(none if it isn't set) played a sixtieth of a second a tick rather than by the clock, so it's the same picture every
-//time; MELEE_EXIT then closes the window, which is how it's looked at on the reference screen (MeleeRef).  MELEE_DEMO
-//has the computer fly both ships, and MELEE_NO_VULKAN has it drawn by the rasteriser whatever the machine has.
+//Its arguments: --snapshot <file> saves the window as a PNG there, after --snapshot-seconds <n> of the battle (none
+//without it) played a sixtieth of a second a tick rather than by the clock, so it's the same picture every time; --exit
+//then closes the window, which is how it's looked at on the reference screen (MeleeRef).  --demo has the computer fly
+//both ships, and --no-vulkan has it drawn by the rasteriser whatever the machine has.
 class CMeleeApp : public CObject
 {
 CONSTRUCTABLE(CMeleeApp);
@@ -78,11 +84,15 @@ protected:
 	bool						mbInputs;  //The component input is set up.
 	bool						mbExit;  //The window stops at the next tick.
 	bool						mbSnapshot;  //A snapshot is asked for: the battle is moved on a fixed step a tick.
+	bool						mbSnapshotExit;  //The window stops once the snapshot is saved.
+	bool						mbDemo;  //The computer flies both ships.
+	bool						mbVulkan;  //The battle may be drawn with Vulkan.
+	CChars						mszSnapshot;  //--snapshot's file, or empty.
 	int32						miSnapshotTicks;  //Ticks until the snapshot is saved, -1 once it has been or if none is asked for.
 
 public:
 	void	Init(void);
-	bool	Setup(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNativeInput, const char* szInputDirectory);
+	bool	Setup(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNativeInput, const char* szInputDirectory, int argc, char* argv[]);
 	void	Class(void) override;
 	void	Free(void) override;
 
@@ -93,6 +103,7 @@ public:
 	void	Tick(Ptr<CWindow> pWindow);
 
 protected:
+	void	ReadArguments(int argc, char* argv[]);
 	void	MakeBars(void);
 	void	ShowMelee(void);
 	void	ShowShip(int32 iShip, Ptr<CLabel> pName, Ptr<CProgressBar> pHull, Ptr<CProgressBar> pEnergy);
@@ -103,7 +114,7 @@ protected:
 
 void	InitMeleeGlobals(void);
 void	KillMeleeGlobals(void);
-bool	RunMeleeApp(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNativeInput, const char* szInputDirectory);
+bool	RunMeleeApp(CNativeWindowFactory* pcNativeFactory, CNativeInput* pcNativeInput, const char* szInputDirectory, int argc, char* argv[]);
 
 
 #endif // __MELEE_APP_H__
