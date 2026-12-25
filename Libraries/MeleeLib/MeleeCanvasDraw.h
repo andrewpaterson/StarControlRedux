@@ -51,7 +51,6 @@ public:
 
 	void	SetSpan(float32 fHalfAcross, float32 fHalfUp, float32 fSeconds);
 	float32	GetDistance(void) const;
-	bool	IsVulkan(void) const;
 	float32	DistanceFor(int32 iWidth, int32 iHeight) const;
 	void	MoveView(int32 iWidth, int32 iHeight);
 	void	Redraw(void);
